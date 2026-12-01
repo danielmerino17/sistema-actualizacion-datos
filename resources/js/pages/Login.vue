@@ -31,7 +31,7 @@ const submit = () => {
                         Acceso para docentes
                     </h1>
                     <p class="mt-1 text-sm text-slate-500">
-                        Ingrese sus datos institucionales para consultar o
+                        Ingrese sus datos para consultar o
                         actualizar su información.
                     </p>
                 </div>
