@@ -23,7 +23,10 @@ withDefaults(
 <template>
     <InstitucionalLayout>
         <template v-if="pestanas.length" #acciones>
-            <nav aria-label="Secciones" class="flex items-center gap-2.5 sm:gap-3">
+            <nav
+                aria-label="Secciones"
+                class="flex items-center gap-2.5 sm:gap-3"
+            >
                 <Link
                     v-for="pestana in pestanas"
                     :key="pestana.href"
