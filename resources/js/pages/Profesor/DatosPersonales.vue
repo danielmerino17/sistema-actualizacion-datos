@@ -1,10 +1,4 @@
 <script setup lang="ts">
-/**
- * Pantalla "Datos personales" (Figma, flujos 1 y 2 de profesor y sección de administrador).
- * Lista los correos y teléfonos del profesor y permite agregarlos, editarlos y eliminarlos.
- * La usan el profesor (sus datos) y el administrador (rutaProfesor = '/admin/profesores/{id}').
- * Los datos llegan de DatosPersonalesController@index.
- */
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import AvisoActualizacion from '@/components/sacpa/AvisoActualizacion.vue';
@@ -84,8 +78,8 @@ const form = useForm<{
 
 const tituloFormulario = computed(() =>
     editando.value
-        ? 'Actualización de datos personales:'
-        : 'Registro de nuevos datos personales:',
+        ? 'Actualización de datos personales'
+        : 'Registro de nuevos datos personales',
 );
 
 function abrirAlta(): void {
@@ -148,42 +142,50 @@ function eliminar(): void {
         <Link
             v-if="esAdministrador"
             href="/admin"
-            class="mb-2 self-start text-sm font-semibold text-sacpa-azul hover:underline"
+            class="mb-3 inline-flex items-center gap-1.5 self-start text-sm font-medium text-sacpa-azul hover:underline"
         >
-            ← Buscar otro profesor
+            <SacpaIcono nombre="regresar" clase="size-4" />
+            Buscar otro profesor
         </Link>
 
-        <p class="text-xs text-black">
-            Estimado docente: usted puede modificar su información cuando lo
-            considere necesario; con el fin de mantener los registros
-            actualizados, el sistema requiere una revisión de datos con una
-            periodicidad máxima de seis meses.<br />
-            Los datos registrados actualmente son los siguientes:
-        </p>
+        <div
+            v-if="!mostrandoFormulario"
+            class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+        >
+            <div
+                class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-5 py-4 text-xs leading-relaxed text-slate-600 shadow-2xs sm:text-sm"
+            >
+                <p>
+                    Estimado docente: usted puede modificar su información cuando
+                    lo considere necesario; con el fin de mantener los registros
+                    actualizados, el sistema requiere una revisión de datos con
+                    una periodicidad máxima de seis meses.
+                </p>
+                <p class="mt-1 font-medium text-slate-800">
+                    Los datos registrados actualmente son los siguientes:
+                </p>
+            </div>
 
-        <div class="my-3 flex flex-wrap items-center justify-end gap-3">
-            <AvisoActualizacion
-                v-if="requiereActualizacion"
-                :ultima-actualizacion="ultimaActualizacion"
-            />
-            <SacpaBoton
-                v-if="!mostrandoFormulario"
-                icono="agregar"
-                @click="abrirAlta"
-            >
-                Agregar
-            </SacpaBoton>
-            <SacpaBoton
-                v-if="esAdministrador"
-                variante="exito"
-                icono="descargar"
-                @click="descargarExcel"
-            >
-                Descargar Excel
-            </SacpaBoton>
+            <div class="flex shrink-0 flex-wrap items-center justify-end gap-3">
+                <AvisoActualizacion
+                    v-if="requiereActualizacion"
+                    :ultima-actualizacion="ultimaActualizacion"
+                />
+                <SacpaBoton icono="agregar" @click="abrirAlta">
+                    Agregar
+                </SacpaBoton>
+                <SacpaBoton
+                    v-if="esAdministrador"
+                    variante="exito"
+                    icono="descargar"
+                    @click="descargarExcel"
+                >
+                    Descargar Excel
+                </SacpaBoton>
+            </div>
         </div>
 
-        <div class="mx-auto w-full max-w-5xl">
+        <div class="w-full">
             <PanelFormulario
                 v-if="mostrandoFormulario"
                 :titulo="tituloFormulario"
@@ -196,21 +198,21 @@ function eliminar(): void {
                         id="descripcion"
                         v-model="form.descripcion"
                         class="sm:col-span-2 sm:mx-auto sm:w-2/3"
-                        etiqueta="Medio de contacto:"
+                        etiqueta="Medio de contacto"
                         :maximo="50"
                         :error="form.errors.descripcion"
                     />
                     <CampoSeleccion
                         id="tipo-contacto"
                         v-model="form.tipo_contacto"
-                        etiqueta="Tipo de medio:"
+                        etiqueta="Tipo de medio"
                         :opciones="tiposContacto"
                         :error="form.errors.tipo_contacto"
                     />
                     <CampoSeleccion
                         id="es-principal"
                         v-model="form.es_principal"
-                        etiqueta="Tipo de uso:"
+                        etiqueta="Tipo de uso"
                         :opciones="opcionesUso"
                         :error="form.errors.es_principal"
                     />
@@ -229,12 +231,26 @@ function eliminar(): void {
                 "
             >
                 <template #celda-medio="{ fila }">
-                    <strong>{{ fila.medio }}</strong>
+                    <span class="font-semibold text-slate-900">
+                        {{ fila.medio }}
+                    </span>
+                </template>
+                <template #celda-tipoUso="{ fila }">
+                    <span
+                        :class="[
+                            'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+                            fila.esPrincipal
+                                ? 'bg-blue-50 text-sacpa-azul ring-blue-200'
+                                : 'bg-slate-100 text-slate-600 ring-slate-200',
+                        ]"
+                    >
+                        {{ fila.tipoUso }}
+                    </span>
                 </template>
                 <template #acciones="{ fila }">
                     <button
                         type="button"
-                        class="text-gray-800 hover:text-sacpa-azul"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-slate-500 transition hover:bg-blue-50 hover:text-sacpa-azul"
                         :aria-label="`Editar ${fila.medio} ${fila.descripcion}`"
                         @click="abrirEdicion(fila)"
                     >
@@ -242,7 +258,7 @@ function eliminar(): void {
                     </button>
                     <button
                         type="button"
-                        class="text-gray-800 hover:text-red-600"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
                         :aria-label="`Eliminar ${fila.medio} ${fila.descripcion}`"
                         @click="porEliminar = fila"
                     >
