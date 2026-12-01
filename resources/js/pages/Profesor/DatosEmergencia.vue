@@ -1,10 +1,4 @@
 <script setup lang="ts">
-/**
- * Pantalla "Datos de emergencia" (Figma, flujos 3, 4 y 5 de profesor y sección de administrador).
- * Lista los contactos de emergencia del profesor y permite agregarlos, editarlos y eliminarlos.
- * La usan el profesor (sus datos) y el administrador (rutaProfesor = '/admin/profesores/{id}').
- * Los datos llegan de DatosEmergenciaController@index.
- */
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import AvisoActualizacion from '@/components/sacpa/AvisoActualizacion.vue';
@@ -54,14 +48,14 @@ function descargarExcel(): void {
 }
 
 const columnas: ColumnaTabla[] = [
-    { clave: 'numero', titulo: 'No. Contacto' },
+    { clave: 'numero', titulo: 'No.' },
     { clave: 'nombre', titulo: 'Nombre(s)' },
     { clave: 'apellidoPaterno', titulo: 'Apellido paterno' },
     { clave: 'apellidoMaterno', titulo: 'Apellido materno' },
     { clave: 'parentesco', titulo: 'Parentesco' },
-    { clave: 'celular', titulo: 'Teléfono (celular)' },
-    { clave: 'alterno', titulo: 'Teléfono (alterno)' },
-    { clave: 'fecha', titulo: 'Última fecha de actualización' },
+    { clave: 'celular', titulo: 'Celular' },
+    { clave: 'alterno', titulo: 'Tel. alterno' },
+    { clave: 'fecha', titulo: 'Actualización' },
 ];
 
 // ----- Formulario de alta / edición -----
@@ -86,8 +80,8 @@ const form = useForm<{
 
 const tituloFormulario = computed(() =>
     editando.value
-        ? 'Actualización de contacto de emergencia:'
-        : 'Nuevo contacto de emergencia:',
+        ? 'Actualización de contacto de emergencia'
+        : 'Nuevo contacto de emergencia',
 );
 
 function abrirAlta(): void {
@@ -153,42 +147,50 @@ function eliminar(): void {
         <Link
             v-if="esAdministrador"
             href="/admin"
-            class="mb-2 self-start text-sm font-semibold text-sacpa-azul hover:underline"
+            class="mb-3 inline-flex items-center gap-1.5 self-start text-sm font-medium text-sacpa-azul hover:underline"
         >
-            ← Buscar otro profesor
+            <SacpaIcono nombre="regresar" clase="size-4" />
+            Buscar otro profesor
         </Link>
 
-        <p class="text-xs text-black">
-            Estimado docente: usted puede modificar su información cuando lo
-            considere necesario; con el fin de mantener los registros
-            actualizados, el sistema requiere una revisión de datos con una
-            periodicidad máxima de seis meses.<br />
-            Los datos registrados actualmente son los siguientes:
-        </p>
+        <div
+            v-if="!mostrandoFormulario"
+            class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+        >
+            <div
+                class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-5 py-4 text-xs leading-relaxed text-slate-600 shadow-2xs sm:text-sm"
+            >
+                <p>
+                    Estimado docente: usted puede modificar su información cuando
+                    lo considere necesario; con el fin de mantener los registros
+                    actualizados, el sistema requiere una revisión de datos con
+                    una periodicidad máxima de seis meses.
+                </p>
+                <p class="mt-1 font-medium text-slate-800">
+                    Los datos registrados actualmente son los siguientes:
+                </p>
+            </div>
 
-        <div class="my-3 flex flex-wrap items-center justify-end gap-3">
-            <AvisoActualizacion
-                v-if="requiereActualizacion"
-                :ultima-actualizacion="ultimaActualizacion"
-            />
-            <SacpaBoton
-                v-if="!mostrandoFormulario"
-                icono="agregar"
-                @click="abrirAlta"
-            >
-                Agregar
-            </SacpaBoton>
-            <SacpaBoton
-                v-if="esAdministrador"
-                variante="exito"
-                icono="descargar"
-                @click="descargarExcel"
-            >
-                Descargar Excel
-            </SacpaBoton>
+            <div class="flex shrink-0 flex-wrap items-center justify-end gap-3">
+                <AvisoActualizacion
+                    v-if="requiereActualizacion"
+                    :ultima-actualizacion="ultimaActualizacion"
+                />
+                <SacpaBoton icono="agregar" @click="abrirAlta">
+                    Agregar
+                </SacpaBoton>
+                <SacpaBoton
+                    v-if="esAdministrador"
+                    variante="exito"
+                    icono="descargar"
+                    @click="descargarExcel"
+                >
+                    Descargar Excel
+                </SacpaBoton>
+            </div>
         </div>
 
-        <div class="mx-auto w-full max-w-6xl">
+        <div class="w-full">
             <PanelFormulario
                 v-if="mostrandoFormulario"
                 :titulo="tituloFormulario"
@@ -201,28 +203,28 @@ function eliminar(): void {
                     <CampoTexto
                         id="nombre"
                         v-model="form.nombre"
-                        etiqueta="Nombre(s):"
+                        etiqueta="Nombre(s)"
                         :maximo="40"
                         :error="form.errors.nombre"
                     />
                     <CampoSeleccion
                         id="parentesco"
                         v-model="form.parentesco"
-                        etiqueta="Parentesco:"
+                        etiqueta="Parentesco"
                         :opciones="parentescos"
                         :error="form.errors.parentesco"
                     />
                     <CampoTexto
                         id="apellido-paterno"
                         v-model="form.apellido_paterno"
-                        etiqueta="Apellido paterno:"
+                        etiqueta="Apellido paterno"
                         :maximo="30"
                         :error="form.errors.apellido_paterno"
                     />
                     <CampoTexto
                         id="telefono-celular"
                         v-model="form.telefono_celular"
-                        etiqueta="Teléfono (celular):"
+                        etiqueta="Teléfono (celular)"
                         tipo="tel"
                         :maximo="20"
                         :error="form.errors.telefono_celular"
@@ -230,14 +232,14 @@ function eliminar(): void {
                     <CampoTexto
                         id="apellido-materno"
                         v-model="form.apellido_materno"
-                        etiqueta="Apellido materno:"
+                        etiqueta="Apellido materno"
                         :maximo="30"
                         :error="form.errors.apellido_materno"
                     />
                     <CampoTexto
                         id="telefono-alterno"
                         v-model="form.telefono_alterno"
-                        etiqueta="Teléfono (alterno):"
+                        etiqueta="Teléfono (alterno)"
                         tipo="tel"
                         :maximo="20"
                         :error="form.errors.telefono_alterno"
@@ -250,6 +252,7 @@ function eliminar(): void {
                 :columnas="columnas"
                 :filas="contactos"
                 clave-fila="id"
+                compacta
                 :texto-vacio="
                     esAdministrador
                         ? 'Este profesor todavía no tiene contactos de emergencia registrados.'
@@ -265,7 +268,7 @@ function eliminar(): void {
                 <template #acciones="{ fila }">
                     <button
                         type="button"
-                        class="text-gray-800 hover:text-sacpa-azul"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-slate-500 transition hover:bg-blue-50 hover:text-sacpa-azul"
                         :aria-label="`Editar a ${fila.nombre} ${fila.apellidoPaterno}`"
                         @click="abrirEdicion(fila)"
                     >
@@ -273,7 +276,7 @@ function eliminar(): void {
                     </button>
                     <button
                         type="button"
-                        class="text-gray-800 hover:text-red-600"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
                         :aria-label="`Eliminar a ${fila.nombre} ${fila.apellidoPaterno}`"
                         @click="porEliminar = fila"
                     >

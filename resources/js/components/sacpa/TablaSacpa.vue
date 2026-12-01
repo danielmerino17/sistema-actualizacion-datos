@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
+import { cn } from '@/lib/utils';
 import type { ColumnaTabla } from '@/types/sacpa';
 
 withDefaults(
@@ -7,9 +8,11 @@ withDefaults(
         filas: T[];
         claveFila: keyof T & string;
         textoVacio?: string;
+        compacta?: boolean;
     }>(),
     {
         textoVacio: 'Todavía no hay datos registrados.',
+        compacta: false,
     },
 );
 
@@ -27,29 +30,49 @@ defineSlots<
         class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
     >
         <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left text-sm">
+            <table
+                :class="
+                    cn(
+                        'w-full border-collapse text-left',
+                        compacta ? 'text-xs' : 'text-sm',
+                    )
+                "
+            >
                 <thead>
                     <tr
-                        class="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-600 uppercase"
+                        class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wider text-slate-600 uppercase"
                     >
                         <th
                             v-for="columna in columnas"
                             :key="columna.clave"
                             scope="col"
-                            class="px-5 py-3.5 whitespace-nowrap"
+                            :class="
+                                cn(
+                                    compacta
+                                        ? 'px-3 py-3'
+                                        : 'px-5 py-3.5 whitespace-nowrap',
+                                )
+                            "
                         >
                             {{ columna.titulo }}
                         </th>
                         <th
                             v-if="$slots.acciones"
                             scope="col"
-                            class="px-5 py-3.5 text-right whitespace-nowrap"
+                            :class="
+                                cn(
+                                    'text-right whitespace-nowrap',
+                                    compacta ? 'px-3 py-3' : 'px-5 py-3.5',
+                                )
+                            "
                         >
                             Acciones
                         </th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tbody
+                    class="divide-y divide-slate-200 bg-white text-slate-700"
+                >
                     <tr v-if="filas.length === 0">
                         <td
                             :colspan="columnas.length + ($slots.acciones ? 1 : 0)"
@@ -66,7 +89,13 @@ defineSlots<
                         <td
                             v-for="columna in columnas"
                             :key="columna.clave"
-                            class="px-5 py-3.5 whitespace-nowrap"
+                            :class="
+                                cn(
+                                    compacta
+                                        ? 'px-3 py-2.5'
+                                        : 'px-5 py-3.5 whitespace-nowrap',
+                                )
+                            "
                         >
                             <slot :name="`celda-${columna.clave}`" :fila="fila">
                                 {{ fila[columna.clave] }}
@@ -74,10 +103,15 @@ defineSlots<
                         </td>
                         <td
                             v-if="$slots.acciones"
-                            class="px-5 py-3.5 text-right whitespace-nowrap"
+                            :class="
+                                cn(
+                                    'text-right whitespace-nowrap',
+                                    compacta ? 'px-3 py-2.5' : 'px-5 py-3.5',
+                                )
+                            "
                         >
                             <div
-                                class="inline-flex items-center justify-end gap-2"
+                                class="inline-flex items-center justify-end gap-1.5"
                             >
                                 <slot name="acciones" :fila="fila" />
                             </div>
