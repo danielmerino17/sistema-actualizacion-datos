@@ -1,13 +1,4 @@
 <script setup lang="ts">
-/**
- * Panel de formulario como en el Figma: no es una ventana flotante,
- * aparece dentro de la página en lugar de la tabla.
- * Barra azul con título y flecha para regresar; botones Cancelar / Aceptar.
- *
- * Eventos:
- *   @regresar  flecha o botón Cancelar
- *   @enviar    botón Aceptar (o Enter dentro del formulario)
- */
 import SacpaBoton from '@/components/sacpa/SacpaBoton.vue';
 import SacpaIcono from '@/components/sacpa/SacpaIcono.vue';
 
@@ -31,28 +22,32 @@ const emit = defineEmits<{
 
 <template>
     <form
-        class="overflow-hidden rounded-xl border border-gray-400 bg-white shadow-sm"
+        class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
         @submit.prevent="emit('enviar')"
     >
         <div
-            class="flex items-center gap-3 rounded-xl bg-sacpa-azul px-4 py-2 text-white"
+            class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-6 py-4"
         >
             <button
                 type="button"
-                class="rounded-full p-1 hover:bg-white/15"
+                class="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
                 aria-label="Regresar"
                 @click="emit('regresar')"
             >
-                <SacpaIcono nombre="regresar" />
+                <SacpaIcono nombre="regresar" clase="size-4" />
             </button>
-            <h2 class="text-base font-semibold">{{ titulo }}</h2>
+            <h2 class="text-base font-semibold text-slate-900">
+                {{ titulo.replace(/:$/, '') }}
+            </h2>
         </div>
 
-        <div class="px-6 py-5">
+        <div class="p-6">
             <slot />
         </div>
 
-        <div class="flex items-center justify-between px-6 pb-4">
+        <div
+            class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50/70 px-6 py-4"
+        >
             <SacpaBoton
                 variante="secundario"
                 :deshabilitado="procesando"
@@ -61,7 +56,7 @@ const emit = defineEmits<{
                 Cancelar
             </SacpaBoton>
             <SacpaBoton
-                variante="secundario"
+                variante="primario"
                 tipo="submit"
                 :deshabilitado="procesando"
             >
