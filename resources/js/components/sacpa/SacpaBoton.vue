@@ -1,17 +1,11 @@
 <script setup lang="ts">
-/**
- * Botón con los estilos del Figma.
- *  - primario:   azul relleno (ej. "Agregar")
- *  - secundario: blanco con borde (ej. "Cancelar", "Aceptar", "Salir")
- *  - exito:      verde relleno (ej. "Descargar Excel" del administrador)
- */
 import SacpaIcono from '@/components/sacpa/SacpaIcono.vue';
 import { cn } from '@/lib/utils';
 import type { NombreIcono } from '@/types/sacpa';
 
 const props = withDefaults(
     defineProps<{
-        variante?: 'primario' | 'secundario' | 'exito';
+        variante?: 'primario' | 'secundario' | 'exito' | 'peligro';
         tipo?: 'button' | 'submit';
         icono?: NombreIcono;
         deshabilitado?: boolean;
@@ -26,10 +20,12 @@ const props = withDefaults(
 
 const estilos = {
     primario:
-        'bg-sacpa-azul text-white hover:bg-sacpa-azul-oscuro focus-visible:outline-sacpa-azul',
+        'bg-sacpa-azul text-white shadow-2xs hover:bg-sacpa-azul-oscuro focus-visible:outline-sacpa-azul',
     secundario:
-        'border border-gray-500 bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-gray-500',
-    exito: 'bg-sacpa-verde text-white hover:bg-sacpa-verde-oscuro focus-visible:outline-sacpa-verde',
+        'border border-slate-300 bg-white text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-slate-400',
+    exito: 'bg-sacpa-verde text-white shadow-2xs hover:bg-sacpa-verde-oscuro focus-visible:outline-sacpa-verde',
+    peligro:
+        'bg-sacpa-peligro text-white shadow-2xs hover:bg-sacpa-peligro-oscuro focus-visible:outline-sacpa-peligro',
 };
 </script>
 
@@ -39,7 +35,7 @@ const estilos = {
         :disabled="props.deshabilitado"
         :class="
             cn(
-                'inline-flex items-center justify-center gap-2 rounded-full px-5 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+                'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
                 estilos[props.variante],
             )
         "

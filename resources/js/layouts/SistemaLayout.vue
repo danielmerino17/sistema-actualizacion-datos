@@ -1,12 +1,4 @@
 <script setup lang="ts">
-/**
- * Layout de las pantallas después del login (profesor y administrador):
- *  - Encabezado institucional con pestañas a la derecha.
- *  - Franja con los datos del profesor (si se manda).
- *  - Contenido de la pantalla.
- *  - Botón "Salir" abajo a la izquierda.
- *  - Mensajes flash (éxito / error) abajo a la derecha.
- */
 import { Link } from '@inertiajs/vue3';
 import DatosProfesor from '@/components/sacpa/DatosProfesor.vue';
 import MensajeFlash from '@/components/sacpa/MensajeFlash.vue';
@@ -31,7 +23,7 @@ withDefaults(
 <template>
     <InstitucionalLayout>
         <template v-if="pestanas.length" #acciones>
-            <nav aria-label="Secciones" class="flex gap-3 sm:gap-5">
+            <nav aria-label="Secciones" class="flex items-center gap-2.5 sm:gap-3">
                 <Link
                     v-for="pestana in pestanas"
                     :key="pestana.href"
@@ -39,8 +31,10 @@ withDefaults(
                     :aria-current="pestana.activa ? 'page' : undefined"
                     :class="
                         cn(
-                            'flex h-14 w-28 items-center justify-center rounded-lg bg-sacpa-marino px-3 text-center text-sm leading-tight font-semibold text-white transition hover:bg-white/15 sm:w-36',
-                            pestana.activa && 'ring-2 ring-white',
+                            'flex h-12 w-28 items-center justify-center rounded-lg border px-3 text-center text-xs leading-tight font-semibold transition sm:w-36 sm:text-sm',
+                            pestana.activa
+                                ? 'border-sacpa-oro bg-white/15 text-white shadow-sm backdrop-blur-xs'
+                                : 'border-white/20 bg-sacpa-marino/70 text-white/85 hover:border-white/45 hover:bg-white/10 hover:text-white',
                         )
                     "
                 >
@@ -51,16 +45,18 @@ withDefaults(
 
         <DatosProfesor v-if="profesor" :profesor="profesor" />
 
-        <div class="flex flex-grow flex-col px-4 py-4 sm:px-8">
+        <div
+            class="mx-auto flex w-full max-w-6xl flex-grow flex-col px-4 py-6 sm:px-8"
+        >
             <slot />
         </div>
 
-        <footer class="px-4 pb-6 sm:px-8">
+        <footer class="mx-auto w-full max-w-6xl px-4 pb-6 sm:px-8">
             <Link
                 :href="salirHref"
                 method="post"
                 as="button"
-                class="inline-flex items-center rounded-full border border-gray-500 bg-white px-8 py-1 text-sm font-semibold text-gray-900 transition hover:bg-gray-100"
+                class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-2 text-sm font-medium text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900"
             >
                 Salir
             </Link>

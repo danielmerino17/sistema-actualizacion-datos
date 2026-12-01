@@ -1,9 +1,4 @@
 <script setup lang="ts">
-/**
- * Aviso amarillo del Figma: se muestra cuando los datos del profesor
- * no se han actualizado en los últimos seis meses.
- * Quien lo usa decide cuándo mostrarlo (v-if).
- */
 import SacpaIcono from '@/components/sacpa/SacpaIcono.vue';
 
 defineProps<{ ultimaActualizacion: string | null }>();
@@ -12,12 +7,12 @@ defineProps<{ ultimaActualizacion: string | null }>();
 <template>
     <div
         role="status"
-        class="inline-flex items-center gap-2 rounded-lg bg-sacpa-aviso px-3 py-1.5 text-xs text-black"
+        class="inline-flex items-center gap-2.5 rounded-lg border border-amber-200 border-l-4 border-l-sacpa-oro bg-sacpa-oro-claro px-3.5 py-2 text-xs text-amber-950 shadow-2xs"
     >
-        <SacpaIcono nombre="aviso" clase="size-4 shrink-0" />
-        <p>
-            Estimado profesor, es necesario actualizar sus datos.<br />
-            <strong>
+        <SacpaIcono nombre="aviso" clase="size-4 shrink-0 text-sacpa-oro" />
+        <p class="leading-snug">
+            Estimado profesor, es necesario actualizar sus datos.
+            <strong class="font-semibold">
                 Última actualización:
                 {{ ultimaActualizacion ?? 'sin registro' }}
             </strong>
