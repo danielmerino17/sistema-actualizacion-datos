@@ -1,8 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
 import InstitucionalLayout from '@/layouts/InstitucionalLayout.vue';
 
-// Estado reactivo del formulario conectado a los 2 campos del diseño
 const form = useForm({
     numero_trabajador: '',
     rfc: '',
@@ -21,74 +20,96 @@ const submit = () => {
 
     <InstitucionalLayout>
         <div
-            class="flex flex-grow flex-col items-center justify-center px-4 py-8"
+            class="flex flex-grow flex-col items-center justify-center px-4 py-12"
         >
-            <h1
-                class="mb-6 text-center text-base font-bold text-black md:text-lg"
+            <div
+                class="w-full max-w-md overflow-hidden rounded-xl border border-slate-200 border-t-4 border-t-sacpa-marino bg-white shadow-sm"
             >
-                Para ingresar proporciona los siguientes datos:
-            </h1>
+                <div class="border-b border-slate-100 px-6 py-5 sm:px-8">
 
-            <form
-                @submit.prevent="submit"
-                class="w-full max-w-md space-y-4 rounded-md border border-gray-400 bg-white p-6 shadow-sm"
-            >
-                <!-- Campo: Número de Trabajador -->
-                <div>
-                    <label
-                        for="numero_trabajador"
-                        class="mb-1 block text-lg font-bold text-black"
-                    >
-                        Número de Trabajador
-                    </label>
-                    <input
-                        id="numero_trabajador"
-                        v-model="form.numero_trabajador"
-                        type="text"
-                        required
-                        autofocus
-                        class="w-full rounded border-gray-300 bg-gray-50 focus:border-blue-900 focus:ring-blue-900"
-                    />
-                    <p
-                        v-if="form.errors.numero_trabajador"
-                        class="mt-1 text-xs text-red-600"
-                    >
-                        {{ form.errors.numero_trabajador }}
+                    <h1 class="mt-1 text-xl font-semibold text-slate-900">
+                        Acceso para docentes
+                    </h1>
+                    <p class="mt-1 text-sm text-slate-500">
+                        Ingrese sus datos institucionales para consultar o
+                        actualizar su información.
                     </p>
                 </div>
 
-                <!-- Campo: RFC -->
-                <div>
-                    <label
-                        for="rfc"
-                        class="mb-1 block text-lg font-bold text-black"
-                    >
-                        RFC
-                    </label>
-                    <input
-                        id="rfc"
-                        v-model="form.rfc"
-                        type="text"
-                        maxlength="13"
-                        required
-                        class="w-full rounded border-gray-300 bg-gray-50 uppercase focus:border-blue-900 focus:ring-blue-900"
-                    />
-                    <p v-if="form.errors.rfc" class="mt-1 text-xs text-red-600">
-                        {{ form.errors.rfc }}
-                    </p>
-                </div>
+                <form
+                    class="space-y-5 px-6 py-6 sm:px-8"
+                    @submit.prevent="submit"
+                >
+                    <div>
+                        <label
+                            for="numero_trabajador"
+                            class="mb-1.5 block text-sm font-medium text-slate-700"
+                        >
+                            Número de trabajador
+                        </label>
+                        <input
+                            id="numero_trabajador"
+                            v-model="form.numero_trabajador"
+                            type="text"
+                            maxlength="7"
+                            placeholder="Ej. 2903872"
+                            required
+                            autofocus
+                            :class="[
+                                'h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-3 focus:outline-none',
+                                form.errors.numero_trabajador
+                                    ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15'
+                                    : 'border-slate-300 focus:border-sacpa-azul focus:ring-sacpa-azul/15',
+                            ]"
+                        />
+                        <p
+                            v-if="form.errors.numero_trabajador"
+                            class="mt-1.5 text-xs text-red-600"
+                        >
+                            {{ form.errors.numero_trabajador }}
+                        </p>
+                    </div>
 
-                <!-- Botón de Ingresar -->
-                <div class="pt-3">
-                    <button
-                        type="submit"
-                        :disabled="form.processing"
-                        class="w-full rounded bg-[#333333] px-4 py-2.5 font-medium text-white transition hover:bg-black disabled:opacity-50"
-                    >
-                        {{ form.processing ? 'Verificando...' : 'Ingresar' }}
-                    </button>
-                </div>
-            </form>
+                    <div>
+                        <label
+                            for="rfc"
+                            class="mb-1.5 block text-sm font-medium text-slate-700"
+                        >
+                            RFC
+                        </label>
+                        <input
+                            id="rfc"
+                            v-model="form.rfc"
+                            type="text"
+                            maxlength="13"
+                            placeholder="13 caracteres con homoclave"
+                            required
+                            :class="[
+                                'h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 uppercase placeholder:text-slate-400 placeholder:normal-case focus:ring-3 focus:outline-none',
+                                form.errors.rfc
+                                    ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15'
+                                    : 'border-slate-300 focus:border-sacpa-azul focus:ring-sacpa-azul/15',
+                            ]"
+                        />
+                        <p
+                            v-if="form.errors.rfc"
+                            class="mt-1.5 text-xs text-red-600"
+                        >
+                            {{ form.errors.rfc }}
+                        </p>
+                    </div>
+
+                    <div class="pt-1">
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="h-10 w-full cursor-pointer rounded-lg bg-sacpa-azul px-4 text-sm font-semibold text-white transition hover:bg-sacpa-azul-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sacpa-azul disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {{ form.processing ? 'Verificando...' : 'Ingresar' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </InstitucionalLayout>
 </template>
