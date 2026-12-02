@@ -112,12 +112,13 @@ test('si hay varios profesores con ese nombre muestra la lista', function () {
         );
 });
 
-test('la búsqueda no encuentra administradores', function () {
+test('la búsqueda no encuentra a otros administradores', function () {
     $admin = crearAdmin(); // número 9000001
+    crearProfesor('9000002', rol: Rol::ADMINISTRADOR);
 
     $this->actingAs($admin)
         ->from('/admin')
-        ->get('/admin?numero_trabajador=9000001')
+        ->get('/admin?numero_trabajador=9000002')
         ->assertSessionHasErrors('busqueda');
 });
 
