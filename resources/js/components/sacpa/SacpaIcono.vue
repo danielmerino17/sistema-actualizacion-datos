@@ -1,8 +1,4 @@
 <script setup lang="ts">
-/**
- * Íconos usados en las pantallas del Figma, dibujados en SVG
- * (no se necesita instalar ninguna librería de íconos).
- */
 import type { NombreIcono } from '@/types/sacpa';
 
 withDefaults(defineProps<{ nombre: NombreIcono; clase?: string }>(), {
@@ -35,7 +31,7 @@ withDefaults(defineProps<{ nombre: NombreIcono; clase?: string }>(), {
             <path d="M9 7V4h6v3" />
         </template>
         <template v-else-if="nombre === 'regresar'">
-            <path d="M12 19V5M5 12l7-7 7 7" />
+            <path d="M19 12H5M12 19l-7-7 7-7" />
         </template>
         <template v-else-if="nombre === 'aviso'">
             <path

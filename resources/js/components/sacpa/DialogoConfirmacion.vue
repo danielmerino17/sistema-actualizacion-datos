@@ -1,15 +1,7 @@
 <script setup lang="ts">
-/**
- * Cuadro de confirmación (ej. "¿Está seguro de que desea eliminar el registro seleccionado?").
- * Se cierra con Cancelar, con la tecla Esc o al dar clic fuera del cuadro.
- *
- * Uso:
- *   <DialogoConfirmacion :abierto="borrando !== null" @cancelar="borrando = null" @aceptar="eliminar">
- *       ¿Está seguro de que desea <strong>eliminar</strong> el registro seleccionado?
- *   </DialogoConfirmacion>
- */
 import { onBeforeUnmount, watch } from 'vue';
 import SacpaBoton from '@/components/sacpa/SacpaBoton.vue';
+import SacpaIcono from '@/components/sacpa/SacpaIcono.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -51,19 +43,29 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPresionarTecla));
     <Teleport to="body">
         <div
             v-if="abierto"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4 backdrop-blur-[2px]"
             @click.self="!procesando && emit('cancelar')"
         >
             <div
                 role="alertdialog"
                 aria-modal="true"
                 aria-labelledby="dialogo-confirmacion-mensaje"
-                class="w-full max-w-sm rounded-2xl border border-gray-400 bg-white px-6 py-5 text-center shadow-lg"
+                class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center shadow-xl"
             >
-                <p id="dialogo-confirmacion-mensaje" class="text-sm text-black">
+                <div
+                    class="mx-auto mb-3 flex size-11 items-center justify-center rounded-full bg-red-50 text-red-600"
+                >
+                    <SacpaIcono nombre="aviso" clase="size-5" />
+                </div>
+
+                <p
+                    id="dialogo-confirmacion-mensaje"
+                    class="text-sm leading-relaxed text-slate-700"
+                >
                     <slot />
                 </p>
-                <div class="mt-5 flex justify-center gap-6">
+
+                <div class="mt-6 flex justify-center gap-3">
                     <SacpaBoton
                         variante="secundario"
                         :deshabilitado="procesando"
@@ -73,11 +75,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPresionarTecla));
                     </SacpaBoton>
                     <SacpaBoton
                         v-focus
-                        variante="secundario"
+                        variante="peligro"
                         :deshabilitado="procesando"
                         @click="emit('aceptar')"
                     >
-                        {{ procesando ? 'Procesando...' : 'Aceptar' }}
+                        {{ procesando ? 'Eliminando...' : 'Eliminar' }}
                     </SacpaBoton>
                 </div>
             </div>

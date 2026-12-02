@@ -1,10 +1,12 @@
-<script setup></script>
+<script setup lang="ts">
+import FooterInstitucional from '@/components/sacpa/FooterInstitucional.vue';
+</script>
 
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
+    <div class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
         <!-- Encabezado Institucional SACPA -->
         <header
-            class="relative flex h-28 w-full items-center overflow-hidden bg-[#001447] shadow-md"
+            class="relative flex h-28 w-full items-center overflow-hidden border-b-4 border-sacpa-oro bg-[#001447] shadow-md"
             role="banner"
         >
             <img
@@ -12,6 +14,18 @@
                 alt="Header Institucional UNAM - FCA"
                 class="h-full w-full object-cover object-left"
             />
+
+            <!-- Nombre del sistema centrado encima del banner -->
+            <div
+                class="pointer-events-none absolute inset-0 flex items-center justify-center pr-4 pl-44 sm:pr-8 sm:pl-56 lg:px-64"
+            >
+                <p
+                    class="text-center text-xs leading-snug font-semibold tracking-wide text-white drop-shadow-xs sm:text-sm md:text-base"
+                >
+                    Sistema de Actualización y Consulta de Datos de Profesores y
+                    Académicos
+                </p>
+            </div>
 
             <!-- Espacio opcional a la derecha del encabezado (ej. pestañas) -->
             <div
@@ -26,5 +40,8 @@
         <main class="flex flex-grow flex-col">
             <slot />
         </main>
+
+        <!-- Pie de página institucional -->
+        <FooterInstitucional />
     </div>
 </template>
