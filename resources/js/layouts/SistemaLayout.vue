@@ -24,7 +24,9 @@ withDefaults(
     <InstitucionalLayout>
         <DatosProfesor v-if="profesor" :profesor="profesor" />
 
-        <div class="flex w-full flex-grow flex-col md:flex-row md:items-stretch">
+        <div
+            class="flex w-full flex-grow flex-col md:flex-row md:items-stretch"
+        >
             <aside
                 v-if="pestanas.length"
                 aria-label="Secciones"

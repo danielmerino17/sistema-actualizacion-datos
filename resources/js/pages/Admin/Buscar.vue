@@ -286,7 +286,9 @@ function consultar(): void {
                                 :key="profesor.id"
                                 class="hover:bg-slate-50/70"
                             >
-                                <td class="px-4 py-2.5 font-medium text-slate-900">
+                                <td
+                                    class="px-4 py-2.5 font-medium text-slate-900"
+                                >
                                     {{ profesor.nombre }}
                                 </td>
                                 <td

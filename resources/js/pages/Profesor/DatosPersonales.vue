@@ -39,7 +39,6 @@ const props = defineProps<{
 const pestanas = pestanasProfesor('personales', props.rutaProfesor);
 const rutaBase = `${props.rutaProfesor}/datos-personales`;
 
-
 const columnas: ColumnaTabla[] = [
     { clave: 'medio', titulo: 'Medio' },
     { clave: 'descripcion', titulo: 'Datos de contacto' },
