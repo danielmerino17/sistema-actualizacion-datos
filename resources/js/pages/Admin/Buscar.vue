@@ -50,74 +50,83 @@ function consultar(): void {
     <Head title="Consulta de profesores" />
 
     <SistemaLayout>
-        <div class="flex flex-col items-center gap-6 py-4">
-            <p
-                role="status"
-                class="inline-flex items-center gap-2 rounded-full border border-gray-500 px-4 py-1 text-xs text-black"
+        <div class="flex flex-col gap-4">
+            <!-- Franja superior compacta: aviso + barra de búsqueda -->
+            <section
+                class="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-2xs"
             >
-                <SacpaIcono nombre="error" clase="size-4" />
-                <span>
-                    <strong>AVISO:</strong> Ahora mismo, usted cuenta con
-                    permisos de <span class="underline">administrador</span>.
-                </span>
-            </p>
-
-            <form
-                class="flex w-full max-w-md flex-col gap-4"
-                @submit.prevent="consultar"
-            >
-                <h1 class="text-center text-sm font-bold text-black">
-                    Para consultar la información de un profesor, ingrese alguno
-                    de los siguientes datos:
-                </h1>
-
-                <CampoTexto
-                    id="nombre"
-                    v-model="form.nombre"
-                    etiqueta="Nombre:"
-                    ancho-etiqueta="w-32"
-                    :maximo="100"
-                    :error="form.errors.nombre"
-                />
-                <CampoTexto
-                    id="numero-trabajador"
-                    v-model="form.numero_trabajador"
-                    etiqueta="No. Trabajador:"
-                    ancho-etiqueta="w-32"
-                    :maximo="10"
-                    :error="form.errors.numero_trabajador"
-                />
-                <CampoTexto
-                    id="rfc"
-                    v-model="form.rfc"
-                    etiqueta="RFC:"
-                    ancho-etiqueta="w-32"
-                    :maximo="13"
-                    :error="form.errors.rfc"
-                />
-
-                <p
-                    v-if="errorBusqueda"
-                    role="alert"
-                    class="text-center text-sm text-red-600"
+                <div
+                    class="mb-2.5 flex flex-wrap items-center justify-between gap-2"
                 >
-                    {{ errorBusqueda }}
-                </p>
+                    <h1 class="text-xs font-bold text-slate-800">
+                        Para consultar la información de un profesor, ingrese
+                        alguno de los siguientes datos:
+                    </h1>
 
-                <div class="flex justify-center">
-                    <SacpaBoton
-                        variante="secundario"
-                        tipo="submit"
-                        :deshabilitado="form.processing"
+                    <p
+                        role="status"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-700"
                     >
-                        {{ form.processing ? 'Consultando...' : 'Consultar' }}
-                    </SacpaBoton>
+                        <SacpaIcono nombre="error" clase="size-3.5" />
+                        <span>
+                            <strong>AVISO:</strong> Actualmente usted cuenta con permisos de
+                            <span class="underline">administrador</span>.
+                        </span>
+                    </p>
                 </div>
-            </form>
 
+                <form class="flex flex-col gap-2" @submit.prevent="consultar">
+                    <div
+                        class="grid grid-cols-1 gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end [&_input]:h-8 [&_input]:px-2.5 [&_input]:py-1 [&_input]:text-xs [&_label]:text-xs"
+                    >
+                        <CampoTexto
+                            id="nombre"
+                            v-model="form.nombre"
+                            etiqueta="Nombre:"
+                            :maximo="100"
+                            :error="form.errors.nombre"
+                        />
+                        <CampoTexto
+                            id="numero-trabajador"
+                            v-model="form.numero_trabajador"
+                            etiqueta="No. Trabajador:"
+                            :maximo="10"
+                            :error="form.errors.numero_trabajador"
+                        />
+                        <CampoTexto
+                            id="rfc"
+                            v-model="form.rfc"
+                            etiqueta="RFC:"
+                            :maximo="13"
+                            :error="form.errors.rfc"
+                        />
+
+                        <SacpaBoton
+                            variante="secundario"
+                            tipo="submit"
+                            :deshabilitado="form.processing"
+                            class="h-8 px-4 text-xs"
+                        >
+                            {{
+                                form.processing ? 'Consultando...' : 'Consultar'
+                            }}
+                        </SacpaBoton>
+                    </div>
+
+                    <p
+                        v-if="errorBusqueda"
+                        role="alert"
+                        class="text-xs text-red-600"
+                    >
+                        {{ errorBusqueda }}
+                    </p>
+                </form>
+            </section>
+
+            <!-- Espacio central libre (aquí abajo o arriba de resultados irá lo nuevo) -->
             <section
                 v-if="resultados && resultados.length"
-                class="w-full max-w-2xl"
+                class="w-full"
                 aria-label="Resultados de la búsqueda"
             >
                 <h2 class="mb-2 text-sm font-bold text-black">
