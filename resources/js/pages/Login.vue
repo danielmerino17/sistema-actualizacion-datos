@@ -23,16 +23,15 @@ const submit = () => {
             class="flex flex-grow flex-col items-center justify-center px-4 py-12"
         >
             <div
-                class="w-full max-w-md overflow-hidden rounded-xl border border-slate-200 border-t-4 border-t-sacpa-marino bg-white shadow-sm"
+                class="w-full max-w-md overflow-hidden rounded-xl border border-t-4 border-slate-200 border-t-sacpa-marino bg-white shadow-sm"
             >
                 <div class="border-b border-slate-100 px-6 py-5 sm:px-8">
-
                     <h1 class="mt-1 text-xl font-semibold text-slate-900">
                         Acceso para docentes
                     </h1>
                     <p class="mt-1 text-sm text-slate-500">
-                        Ingrese sus datos para consultar o
-                        actualizar su información.
+                        Ingrese sus datos para consultar o actualizar su
+                        información.
                     </p>
                 </div>
 
@@ -105,7 +104,9 @@ const submit = () => {
                             :disabled="form.processing"
                             class="h-10 w-full cursor-pointer rounded-lg bg-sacpa-azul px-4 text-sm font-semibold text-white transition hover:bg-sacpa-azul-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sacpa-azul disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            {{ form.processing ? 'Verificando...' : 'Ingresar' }}
+                            {{
+                                form.processing ? 'Verificando...' : 'Ingresar'
+                            }}
                         </button>
                     </div>
                 </form>

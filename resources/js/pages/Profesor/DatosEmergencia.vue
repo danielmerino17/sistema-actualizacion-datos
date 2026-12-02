@@ -161,10 +161,10 @@ function eliminar(): void {
                 class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-5 py-4 text-xs leading-relaxed text-slate-600 shadow-2xs sm:text-sm"
             >
                 <p>
-                    Estimado docente: usted puede modificar su información cuando
-                    lo considere necesario; con el fin de mantener los registros
-                    actualizados, el sistema requiere una revisión de datos con
-                    una periodicidad máxima de seis meses.
+                    Estimado docente: usted puede modificar su información
+                    cuando lo considere necesario; con el fin de mantener los
+                    registros actualizados, el sistema requiere una revisión de
+                    datos con una periodicidad máxima de seis meses.
                 </p>
                 <p class="mt-1 font-medium text-slate-800">
                     Los datos registrados actualmente son los siguientes:

@@ -7,7 +7,7 @@ defineProps<{ ultimaActualizacion: string | null }>();
 <template>
     <div
         role="status"
-        class="inline-flex items-center gap-2.5 rounded-lg border border-amber-200 border-l-4 border-l-sacpa-oro bg-sacpa-oro-claro px-3.5 py-2 text-xs text-amber-950 shadow-2xs"
+        class="inline-flex items-center gap-2.5 rounded-lg border border-l-4 border-amber-200 border-l-sacpa-oro bg-sacpa-oro-claro px-3.5 py-2 text-xs text-amber-950 shadow-2xs"
     >
         <SacpaIcono nombre="aviso" clase="size-4 shrink-0 text-sacpa-oro" />
         <p class="leading-snug">

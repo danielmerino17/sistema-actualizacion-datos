@@ -75,7 +75,9 @@ defineSlots<
                 >
                     <tr v-if="filas.length === 0">
                         <td
-                            :colspan="columnas.length + ($slots.acciones ? 1 : 0)"
+                            :colspan="
+                                columnas.length + ($slots.acciones ? 1 : 0)
+                            "
                             class="px-5 py-10 text-center text-sm text-slate-500"
                         >
                             {{ textoVacio }}

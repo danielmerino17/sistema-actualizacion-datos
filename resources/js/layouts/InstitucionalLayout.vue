@@ -17,7 +17,7 @@ import FooterInstitucional from '@/components/sacpa/FooterInstitucional.vue';
 
             <!-- Nombre del sistema centrado encima del banner -->
             <div
-                class="pointer-events-none absolute inset-0 flex items-center justify-center pl-44 pr-4 sm:pl-56 sm:pr-8 lg:px-64"
+                class="pointer-events-none absolute inset-0 flex items-center justify-center pr-4 pl-44 sm:pr-8 sm:pl-56 lg:px-64"
             >
                 <p
                     class="text-center text-xs leading-snug font-semibold tracking-wide text-white drop-shadow-xs sm:text-sm md:text-base"
