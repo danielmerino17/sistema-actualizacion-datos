@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import FooterInstitucional from '@/components/sacpa/FooterInstitucional.vue';
+</script>
 
 <template>
     <div class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
@@ -38,5 +40,8 @@
         <main class="flex flex-grow flex-col">
             <slot />
         </main>
+
+        <!-- Pie de página institucional -->
+        <FooterInstitucional />
     </div>
 </template>

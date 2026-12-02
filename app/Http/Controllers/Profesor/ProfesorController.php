@@ -49,7 +49,15 @@ abstract class ProfesorController extends Controller
             return $this->usuario($request);
         }
 
-        return Usuario::whereKey((int) $request->route('profesor'))
+        $idSolicitado = (int) $request->route('profesor');
+        $usuarioActual = $this->usuario($request);
+
+        // Permite que el administrador edite sus propios datos.
+        if ($idSolicitado === $usuarioActual->usua_id_usuario) {
+            return $usuarioActual;
+        }
+
+        return Usuario::whereKey($idSolicitado)
             ->whereHas('rol', fn ($consulta) => $consulta->where('rol_nombre_rol', Rol::PROFESOR))
             ->firstOrFail();
     }

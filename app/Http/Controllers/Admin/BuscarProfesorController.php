@@ -19,7 +19,8 @@ use Throwable;
  * Pantalla de búsqueda del administrador (Figma, sección ADMINISTRADOR).
  *
  * Busca entre los profesores registrados en sacpa (los que ya iniciaron
- * sesión al menos una vez) por nombre, número de trabajador o RFC.
+ * sesión al menos una vez) y el propio administrador por nombre, número
+ * de trabajador o RFC.
  *  - 1 resultado  → entra directo a sus datos personales (como en el Figma).
  *  - Varios       → muestra la lista para elegir.
  *  - Ninguno      → mensaje de error.
@@ -43,7 +44,7 @@ class BuscarProfesorController extends Controller
 
         $this->validar($busqueda);
 
-        $resultados = $this->buscar($busqueda);
+        $resultados = $this->buscar($busqueda, (int) $request->user()->usua_id_usuario);
 
         if ($resultados->count() === 1) {
             return to_route('admin.profesores.datos-personales.index', [
@@ -112,10 +113,13 @@ class BuscarProfesorController extends Controller
      * @param  array{nombre: string, numero_trabajador: string, rfc: string}  $busqueda
      * @return Collection<int, PersonaContacto>
      */
-    private function buscar(array $busqueda)
+    private function buscar(array $busqueda, int $idUsuarioActual)
     {
         $consulta = PersonaContacto::titular()
-            ->whereHas('usuario.rol', fn (Builder $rol) => $rol->where('rol_nombre_rol', Rol::PROFESOR))
+            ->where(function (Builder $q) use ($idUsuarioActual) {
+                $q->whereHas('usuario.rol', fn (Builder $rol) => $rol->where('rol_nombre_rol', Rol::PROFESOR))
+                    ->orWhere('peco_id_usuario', $idUsuarioActual);
+            })
             ->orderBy('peco_apellido_paterno')
             ->orderBy('peco_nombre')
             ->limit(self::MAXIMO_RESULTADOS);

@@ -149,11 +149,21 @@ function eliminar(): void {
         </Link>
 
         <div
+            v-if="!mostrandoFormulario && requiereActualizacion"
+            class="mb-3 w-full"
+        >
+            <AvisoActualizacion
+                :ultima-actualizacion="ultimaActualizacion"
+                class="w-full"
+            />
+        </div>
+
+        <div
             v-if="!mostrandoFormulario"
-            class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+            class="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
             <div
-                class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-5 py-4 text-xs leading-relaxed text-slate-600 shadow-2xs sm:text-sm"
+                class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs leading-relaxed text-slate-600 shadow-2xs sm:text-sm"
             >
                 <p>
                     Estimado docente: usted puede modificar su información cuando
@@ -167,10 +177,6 @@ function eliminar(): void {
             </div>
 
             <div class="flex shrink-0 flex-wrap items-center justify-end gap-3">
-                <AvisoActualizacion
-                    v-if="requiereActualizacion"
-                    :ultima-actualizacion="ultimaActualizacion"
-                />
                 <SacpaBoton icono="agregar" @click="abrirAlta">
                     Agregar
                 </SacpaBoton>
