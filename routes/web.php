@@ -74,14 +74,7 @@ Route::middleware(['auth', 'rol:'.Rol::ADMINISTRADOR])
         Route::prefix('profesores/{profesor}')
             ->whereNumber('profesor')
             ->name('profesores.')
-            ->group(function () use ($rutasDatosProfesor) {
-                $rutasDatosProfesor();
-
-                Route::get('datos-personales/excel', [DatosPersonalesController::class, 'excel'])
-                    ->name('datos-personales.excel');
-                Route::get('datos-de-emergencia/excel', [DatosEmergenciaController::class, 'excel'])
-                    ->name('datos-emergencia.excel');
-            });
+            ->group($rutasDatosProfesor);
     });
 
 /*

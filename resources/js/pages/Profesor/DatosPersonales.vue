@@ -39,9 +39,6 @@ const props = defineProps<{
 const pestanas = pestanasProfesor('personales', props.rutaProfesor);
 const rutaBase = `${props.rutaProfesor}/datos-personales`;
 
-function descargarExcel(): void {
-    window.location.href = `${rutaBase}/excel`;
-}
 
 const columnas: ColumnaTabla[] = [
     { clave: 'medio', titulo: 'Medio' },
@@ -179,14 +176,6 @@ function eliminar(): void {
             <div class="flex shrink-0 flex-wrap items-center justify-end gap-3">
                 <SacpaBoton icono="agregar" @click="abrirAlta">
                     Agregar
-                </SacpaBoton>
-                <SacpaBoton
-                    v-if="esAdministrador"
-                    variante="exito"
-                    icono="descargar"
-                    @click="descargarExcel"
-                >
-                    Descargar Excel
                 </SacpaBoton>
             </div>
         </div>

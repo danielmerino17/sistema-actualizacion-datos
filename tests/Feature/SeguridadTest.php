@@ -14,7 +14,7 @@ beforeEach(function () {
     $this->seed([CatalogosSeeder::class, RolesSeeder::class]);
 });
 
-// crearProfesor(), parentesco(), agregarEmergencia() y bdFcaDePrueba() están en tests/Pest.php
+// crearProfesor(), parentesco() y bdFcaDePrueba() están en tests/Pest.php
 
 // ------------------------------------------------- 1. Login: nunca por correo
 
@@ -125,10 +125,10 @@ test('acepta nombres con acentos, ñ, apóstrofo y guion', function () {
 test('el Excel guarda los textos como texto aunque empiecen con "="', function () {
     $profesor = crearProfesor('2903872');
     // Se guarda directo en la base (como si viniera de antes de la validación).
-    agregarEmergencia($profesor, '=1+1');
+    $profesor->datosPersonales->update(['peco_nombre' => '=1+1']);
 
     $respuesta = $this->actingAs(crearProfesor('9000001', rol: Rol::ADMINISTRADOR))
-        ->get("/admin/profesores/{$profesor->usua_id_usuario}/datos-de-emergencia/excel")
+        ->get('/admin/reporte-actualizacion/excel')
         ->assertOk();
 
     $zip = new ZipArchive;

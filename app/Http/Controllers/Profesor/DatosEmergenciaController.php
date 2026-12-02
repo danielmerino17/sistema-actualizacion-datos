@@ -7,14 +7,12 @@ use App\Models\Contacto;
 use App\Models\Parentesco;
 use App\Models\PersonaContacto;
 use App\Models\TipoContacto;
-use App\Support\ExportadorExcel;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Pantalla "Datos de emergencia" (Figma, flujos 3, 4 y 5).
@@ -43,8 +41,7 @@ class DatosEmergenciaController extends ProfesorController
             ...$this->encabezado($request, $titular),
             'contactos' => $contactos->values()->map(fn (PersonaContacto $persona, int $indice) => [
                 'id' => $persona->peco_id_persona_contacto,
-                'numero' => $indice + 1,
-                'nombre' => $persona->peco_nombre,
+                'numero' => $indice + 1, 'nombre' => $persona->peco_nombre,
                 'apellidoPaterno' => $persona->peco_apellido_paterno,
                 'apellidoMaterno' => $persona->peco_apellido_materno,
                 'parentescoId' => $persona->peco_id_parentesco,
@@ -109,36 +106,6 @@ class DatosEmergenciaController extends ProfesorController
 
         return Inertia::flash('exito', 'Contacto de emergencia eliminado de manera exitosa')
             ->back();
-    }
-
-    /**
-     * Descarga en Excel (solo administrador; ver rutas).
-     */
-    public function excel(Request $request, ExportadorExcel $exportador): BinaryFileResponse
-    {
-        $titular = $this->personaTitular($request);
-
-        $this->registrarEnBitacora($request, 'excel_emergencia');
-
-        return $exportador->descargar(
-            prefijo: 'DatosEmergencia',
-            titulo: 'Datos de emergencia',
-            profesor: $titular,
-            columnas: [
-                'No. Contacto', 'Nombre(s)', 'Apellido paterno', 'Apellido materno', 'Parentesco',
-                'Teléfono (celular)', 'Teléfono (alterno)', 'Última fecha de actualización',
-            ],
-            filas: $this->contactosDeEmergencia($request)->values()->map(fn (PersonaContacto $persona, int $indice) => [
-                $indice + 1,
-                $persona->peco_nombre,
-                $persona->peco_apellido_paterno,
-                $persona->peco_apellido_materno,
-                $persona->parentesco?->pare_parentesco,
-                $this->telefono($persona, principal: true),
-                $this->telefono($persona, principal: false),
-                $persona->peco_fecha_ultima_actualizacion?->format('d/m/Y'),
-            ]),
-        );
     }
 
     /**

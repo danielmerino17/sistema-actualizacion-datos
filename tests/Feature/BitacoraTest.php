@@ -57,16 +57,15 @@ test('cuando el administrador cambia datos de un profesor queda el administrador
         ->and($registro->bita_detalle)->toBe("contacto de emergencia #{$contacto->peco_id_persona_contacto}");
 });
 
-test('queda registrado cuando un administrador consulta o descarga los datos de un profesor', function () {
+test('queda registrado cuando un administrador consulta los datos de un profesor', function () {
     $profesor = crearProfesor('2903872');
     $admin = crearProfesor('9000001', rol: Rol::ADMINISTRADOR);
     $base = "/admin/profesores/{$profesor->usua_id_usuario}";
 
     $this->actingAs($admin)->get("{$base}/datos-personales")->assertOk();
     $this->actingAs($admin)->get("{$base}/datos-de-emergencia")->assertOk();
-    $this->actingAs($admin)->get("{$base}/datos-personales/excel")->assertOk();
 
-    foreach (['consulta_personales', 'consulta_emergencia', 'excel_datos_person'] as $accion) {
+    foreach (['consulta_personales', 'consulta_emergencia'] as $accion) {
         $registro = ultimoRegistro($accion);
 
         expect($registro->bita_id_usuario)->toBe($admin->usua_id_usuario)

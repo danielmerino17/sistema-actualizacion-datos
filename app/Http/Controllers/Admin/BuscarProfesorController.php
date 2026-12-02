@@ -248,7 +248,7 @@ class BuscarProfesorController extends Controller
             $personas->pluck('peco_numero_trabajador')->all(),
         );
 
-        return $personas->map(function (PersonaContacto $persona) use ($fechaLimite, $rfcs): array {
+        return array_values($personas->map(function (PersonaContacto $persona) use ($fechaLimite, $rfcs): array {
             $ultima = $persona->peco_fecha_ultima_actualizacion;
             $actualizado = $ultima !== null && $ultima->gte($fechaLimite);
             $numero = trim((string) $persona->peco_numero_trabajador);
@@ -261,7 +261,7 @@ class BuscarProfesorController extends Controller
                 'ultimaActualizacion' => $ultima?->format('d/m/Y') ?? 'Sin actualizar',
                 'actualizado' => $actualizado,
             ];
-        })->values()->all();
+        })->all());
     }
 
     /**
