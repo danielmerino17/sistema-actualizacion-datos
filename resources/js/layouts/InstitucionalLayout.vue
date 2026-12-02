@@ -6,7 +6,7 @@ import FooterInstitucional from '@/components/sacpa/FooterInstitucional.vue';
     <div class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
         <!-- Encabezado Institucional SACPA -->
         <header
-            class="relative flex h-28 w-full items-center overflow-hidden border-b-4 border-sacpa-oro bg-[#001447] shadow-md"
+            class="relative flex h-28 w-full items-center overflow-hidden bg-[#001447] shadow-md"
             role="banner"
         >
             <img
