@@ -75,7 +75,6 @@ const anioActual = new Date().getFullYear();
     padding: 10px 0;
     color: white;
     font-size: 0.72rem;
-    border-top: 2px solid var(--unam-oro);
 }
 
 .footer-bottom-flex {

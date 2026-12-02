@@ -9,7 +9,6 @@ use Database\Seeders\CatalogosSeeder;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
-use OpenSpout\Reader\XLSX\Reader;
 
 beforeEach(function () {
     $this->seed([CatalogosSeeder::class, RolesSeeder::class]);
@@ -50,8 +49,8 @@ test('un profesor no puede entrar a las pantallas de administrador', function ()
     $otro = crearProfesor('1481193');
 
     $this->actingAs($profesor)->get('/admin')->assertForbidden();
+    $this->actingAs($profesor)->get('/admin/reporte-actualizacion/excel')->assertForbidden();
     $this->actingAs($profesor)->get("/admin/profesores/{$otro->usua_id_usuario}/datos-personales")->assertForbidden();
-    $this->actingAs($profesor)->get("/admin/profesores/{$otro->usua_id_usuario}/datos-personales/excel")->assertForbidden();
 });
 
 test('el profesor no tiene descarga de Excel en sus pantallas', function () {
@@ -239,46 +238,6 @@ test('un administrador no aparece como profesor en las rutas de administrador', 
         ->assertNotFound();
 });
 
-// ---------------------------------------------------------------- Excel
-
-test('descarga los datos personales en Excel con el apellido en el nombre', function () {
-    $profesor = profesorConNombre('1481193', 'Luis Miguel', 'Torres', 'Arroyo');
-    agregarContacto($profesor, 'Correo', 'luis@prueba.test', true);
-
-    $respuesta = $this->actingAs(crearAdmin())
-        ->get("/admin/profesores/{$profesor->usua_id_usuario}/datos-personales/excel")
-        ->assertOk()
-        ->assertDownload('DatosPersonales_Torres.xlsx');
-
-    $filas = leerExcel($respuesta->baseResponse->getFile()->getPathname());
-    $titulos = filaQueEmpiezaCon($filas, 'Medio');
-
-    expect($filas[0][0])->toBe('Datos personales')
-        ->and($filas[1][1])->toBe('Luis Miguel Torres Arroyo')
-        ->and($filas[$titulos])->toBe(['Medio', 'Datos de contacto', 'Tipo de uso', 'Última fecha de actualización'])
-        ->and($filas[$titulos + 1][0])->toBe('Correo')
-        ->and($filas[$titulos + 1][1])->toBe('luis@prueba.test')
-        ->and($filas[$titulos + 1][2])->toBe('Principal')
-        ->and(Bitacora::where('bita_accion', 'excel_datos_person')->count())->toBe(1);
-});
-
-test('descarga los datos de emergencia en Excel', function () {
-    $profesor = profesorConNombre('1481193', 'Luis Miguel', 'Peña', 'Arroyo');
-    agregarEmergencia($profesor, 'Rosa', 'Madre', '5520000000');
-
-    $respuesta = $this->actingAs(crearAdmin())
-        ->get("/admin/profesores/{$profesor->usua_id_usuario}/datos-de-emergencia/excel")
-        ->assertOk()
-        ->assertDownload('DatosEmergencia_Pena.xlsx');
-
-    $filas = leerExcel($respuesta->baseResponse->getFile()->getPathname());
-    $primera = filaQueEmpiezaCon($filas, 'No. Contacto') + 1;
-
-    expect($filas[$primera][1])->toBe('Rosa')
-        ->and($filas[$primera][4])->toBe('Madre')
-        ->and($filas[$primera][5])->toBe('5520000000');
-});
-
 // ---------------------------------------------------------------- Comando sacpa:admin
 
 test('el comando sacpa:admin nombra y quita administradores', function () {
@@ -294,40 +253,3 @@ test('el comando sacpa:admin nombra y quita administradores', function () {
 test('el comando sacpa:admin avisa si el número no existe', function () {
     $this->artisan('sacpa:admin', ['numero_trabajador' => '1111111'])->assertFailed();
 });
-
-/**
- * Índice de la primera fila cuya primera celda es $texto.
- *
- * @param  array<int, array<int, mixed>>  $filas
- */
-function filaQueEmpiezaCon(array $filas, string $texto): int
-{
-    foreach ($filas as $indice => $fila) {
-        if (($fila[0] ?? null) === $texto) {
-            return $indice;
-        }
-    }
-
-    throw new RuntimeException("No hay ninguna fila que empiece con '{$texto}'.");
-}
-
-/**
- * @return array<int, array<int, mixed>>
- */
-function leerExcel(string $ruta): array
-{
-    $reader = new Reader;
-    $reader->open($ruta);
-    $filas = [];
-
-    foreach ($reader->getSheetIterator() as $hoja) {
-        foreach ($hoja->getRowIterator() as $fila) {
-            $filas[] = $fila->toArray();
-        }
-        break;
-    }
-
-    $reader->close();
-
-    return $filas;
-}

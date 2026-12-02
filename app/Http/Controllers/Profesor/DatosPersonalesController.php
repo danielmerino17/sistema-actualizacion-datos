@@ -6,13 +6,11 @@ use App\Http\Requests\Profesor\GuardarDatoPersonalRequest;
 use App\Models\Contacto;
 use App\Models\PersonaContacto;
 use App\Models\TipoContacto;
-use App\Support\ExportadorExcel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Pantalla "Datos personales": correos y teléfonos del profesor.
@@ -101,30 +99,6 @@ class DatosPersonalesController extends ProfesorController
 
         return Inertia::flash('exito', 'Datos eliminados de manera exitosa')
             ->back();
-    }
-
-    /**
-     * Descarga en Excel (solo administrador; ver rutas).
-     */
-    public function excel(Request $request, ExportadorExcel $exportador): BinaryFileResponse
-    {
-        $persona = $this->personaTitular($request);
-        $persona->load(['contactos' => fn ($consulta) => $consulta->orderBy('cont_id_contacto'), 'contactos.tipo']);
-
-        $this->registrarEnBitacora($request, 'excel_datos_person');
-
-        return $exportador->descargar(
-            prefijo: 'DatosPersonales',
-            titulo: 'Datos personales',
-            profesor: $persona,
-            columnas: ['Medio', 'Datos de contacto', 'Tipo de uso', 'Última fecha de actualización'],
-            filas: $persona->contactos->map(fn (Contacto $contacto) => [
-                $contacto->tipo->tico_tipo_contacto,
-                $contacto->cont_descripcion,
-                $contacto->cont_es_principal ? 'Principal' : 'Secundario',
-                $contacto->cont_fecha_actualizacion->format('d/m/Y'),
-            ]),
-        );
     }
 
     /**
