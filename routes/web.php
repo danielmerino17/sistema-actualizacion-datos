@@ -68,6 +68,8 @@ Route::middleware(['auth', 'rol:'.Rol::ADMINISTRADOR])
     ->name('admin.')
     ->group(function () use ($rutasDatosProfesor) {
         Route::get('/', BuscarProfesorController::class)->name('buscar');
+        Route::get('/reporte-actualizacion/excel', [BuscarProfesorController::class, 'excel'])
+            ->name('reporte-actualizacion.excel');
 
         Route::prefix('profesores/{profesor}')
             ->whereNumber('profesor')
